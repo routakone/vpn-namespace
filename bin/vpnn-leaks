@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+iface=$1
+tcpdump -ni $iface port not 1194 and 22 and 167
