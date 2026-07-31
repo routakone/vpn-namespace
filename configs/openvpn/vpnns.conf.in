@@ -2,6 +2,8 @@
 
 
 dev @openvpniface@
+# Needed to use the existing tun (in right net ns?)
+disable-dco
 script-security 2
 nobind
 persist-tun
