@@ -14,6 +14,7 @@ makedepends=(
 backup=(
 "etc/netns/vpn/nsswitch.conf"
 "etc/openvpn/vpnns.conf"
+"etc/nftables.defaultns.d/vpn-users.conf"
 )
 license=('Apache')
 url="https://github.com/user827/vpn-namespace.git"
