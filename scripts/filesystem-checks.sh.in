@@ -4,17 +4,6 @@ set -eu
 . "@hookdir@/functions.sh"
 
 failures=0
-# TODO use this
-insertfu() {
-  local ret=0
-  local line="$1" file="$2"
-  grep -eq "^$line$" "$file" || ret=$?
-  if [ "$ret" != 1 ]; then
-    log_error "$file: missing $line"
-    failures=$((failures+1))
-  fi
-}
-
 # TODO prevent other namespaces seeing our ip
 #chmod 750 "@LOCALSTATEDIR@/lib/dhclient"
 
