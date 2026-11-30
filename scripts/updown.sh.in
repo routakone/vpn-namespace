@@ -82,7 +82,10 @@ down() {
   case "$start" in
     init)
       if [ -n "${ifconfig_local:-}" ]; then
-        "$UNPRIV_IP" -4 -netns "$ns" addr del "$ifconfig_local/${ifconfig_netmask:-30}" dev "$dev"
+        # The device has to get back to the default namespace even if the
+        # address is already gone, or openvpn cannot be started again.
+        "$UNPRIV_IP" -4 -netns "$ns" addr del "$ifconfig_local/${ifconfig_netmask:-30}" dev "$dev" ||
+          log_warn "could not remove $ifconfig_local from $dev"
       fi
       "$UNPRIV_IP" -netns "$ns" link set dev "$dev" down
       sudo "$HOOKDIR"/move_to_default_ns.sh "$ns" "$dev"
