@@ -1,15 +1,4 @@
-pre_remove() {
-  :
-}
-
-pre_upgrade() {
-  pre_remove "$@"
-}
-
-
 post_install() {
-  systemctl daemon-reload
-
   cat <<EOF
 OVERVIEW:
 - check settings ok
@@ -23,14 +12,5 @@ OVERVIEW:
     - Merge remote settings to the configuration
 - enable
      systemctl enable --now openvpn-vpnns.service
-
-
-netutils
-  will automatically be changed from setuid to use capabilities
 EOF
-}
-
-
-post_upgrade() {
-  post_install "$1"
 }
