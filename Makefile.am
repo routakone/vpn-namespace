@@ -39,7 +39,7 @@ bins = nse.in
 bin_SCRIPTS = $(bins:.in=)
 dist_bin_SCRIPTS = bin/vpnn-leaks
 EXTRA_DIST += $(bins)
-bash_scripts += ${bins} ${dist_bin_SCRIPTS}
+bash_scripts += ${bin_SCRIPTS} ${dist_bin_SCRIPTS}
 
 inscripts = scripts/updown.sh.in \
 	    scripts/functions.sh.in \
