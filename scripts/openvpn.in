@@ -23,8 +23,17 @@ if ! ip link show dev @openvpniface@; then
 fi
 
 trap 'echo "<3>control: sigterm"' TERM
+
+# The ready hook writes to the fifo. It is opened before openvpn starts so that
+# the hook cannot get there first, and for both reading and writing because
+# that does not block.
+exec 3<> "$rundir"/notify_socket
+
 # TODO
 (
+# Nobody may hold the fifo open once the service has started, or the later
+# writes of the ready hook would pile up in it.
+exec 3>&-
 # needs pgroup to be killed?
 trap 'echo "<5>subcontrol: openvpn sigterm"' TERM
 # is reset in subshell!
@@ -33,7 +42,7 @@ openvpn --config vpnns.conf --suppress-timestamps --writepid "$rundir"/openvpn-v
 # need to remove so systemd does not reed pids fom another instance
 rm -f "$rundir"/openvpn-control.pid
 
-# kill notify_socket write if exists
+# kill the wait for the ready hook if it is still there
 trap 'true' TERM
 kill -TERM 0
 
@@ -41,7 +50,9 @@ exit "$ret"
 ) &
 pid=$!
 
-( echo x > "$rundir"/notify_socket ) &
+# Wait for the ready hook. In the background so that the kill above can end the
+# wait when openvpn exits first.
+( read -r _ <&3 ) &
 ret=0
 wait $! || ret=$?
 

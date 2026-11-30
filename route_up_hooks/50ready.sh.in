@@ -6,4 +6,11 @@ set -eu
 log_notice "$0: connection ready"
 
 rundir=@openvpnrundir@
-read -r NOTIFY_SOCKET < "$rundir"/notify_socket
+
+# The control script waits in a read of the fifo while the service starts.
+# openvpn runs this hook again every time it reopens the tun device, and nobody
+# reads then. Opening the fifo for both reading and writing never blocks, and
+# what is written is dropped when no reader is waiting.
+exec 3<> "$rundir"/notify_socket
+echo ready >&3
+exec 3>&-
