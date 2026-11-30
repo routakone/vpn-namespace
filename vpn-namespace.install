@@ -10,6 +10,10 @@ OVERVIEW:
     - source /etc/nftables.defaultns.d
 - configure /etc/openvpn/vpnns.conf
     - Merge remote settings to the configuration
+- allow the users that are to use the vpn to run nse
+    - write the rule to a file of its own with
+      visudo -f /etc/sudoers.d/vpnns-users
+        user1, user2 ALL=(root) NOPASSWD: NSE
 - enable
      systemctl enable --now openvpn-vpnns.service
 EOF
