@@ -1,4 +1,7 @@
 #!/bin/sh
 set -eu
+
+# Show the traffic on an interface that is neither the vpn itself (1194) nor on
+# ports 22 and 167.
 iface=$1
-tcpdump -ni $iface port not 1194 and 22 and 167
+exec tcpdump -ni "$iface" 'not (port 1194 or 22 or 167)'
