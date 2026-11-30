@@ -4,9 +4,8 @@ set -eu
 rundir=@openvpnrundir@
 hookdir=@hookdir@
 rm -f "$rundir"/notify_socket
-mkfifo -m666 "$rundir"/notify_socket
-# requires cap chown
-#chgrp openvpn "$rundir"/notify_socket
+# Both ends run as the user of this service
+mkfifo -m600 "$rundir"/notify_socket
 
 # The tunnel needs to be in the default ns first so openvpn can tap into it
 # Need to have created the tunnel because openvpn is run unprivileged
