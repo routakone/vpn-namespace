@@ -10,21 +10,23 @@ log_notice "$0: setting domain name"
 newip=$1
 resolvconf=@PKGRUNDIR@/resolv.conf
 hosts=@PKGRUNDIR@/hosts
-dnsserver1=${foreign_option_1#"dhcp-option DNS "}
-if [ "$dnsserver1" = "$foreign_option_1" ]; then
-  echo "dns nameserver not in foreign_option_1: $foreign_option_1" >&2
-fi
-dnsserver1="nameserver $dnsserver1"
-
-dnsserver2=
-if [ -n "${foreign_option_2:-}" ]; then
-  dnsserver2=${foreign_option_2#"dhcp-option DNS "}
-  if [ "$dnsserver2" = "$foreign_option_2" ]; then
-    dnsserver2=
-  else
-    dnsserver2="nameserver $dnsserver2"
-  fi
-fi
+# The options the server pushed are in foreign_option_1, foreign_option_2, ...
+# in the order they came. Take the DNS servers from all of them.
+nameservers=
+i=1
+while :; do
+  eval "option=\${foreign_option_$i:-}"
+  [ -n "$option" ] || break
+  case "$option" in
+    "dhcp-option DNS "*)
+      nameservers="${nameservers}nameserver ${option#"dhcp-option DNS "}
+"
+      ;;
+  esac
+  i=$((i + 1))
+done
+# Without one the names would not resolve, and the cause would be hard to see.
+[ -n "$nameservers" ] || fail "$0: the server did not push a DNS server"
 
 hn=$(hostname)
 hnfqdn=$(hostname --fqdn)
@@ -38,9 +40,7 @@ EOF
 chmod 644 "$hosts"
 
 cat > "$resolvconf" <<EOF
-$dnsserver1
-${dnsserver2:-}
-options edns0 trust-ad
+${nameservers}options edns0 trust-ad
 search .
 EOF
 chmod 644 "$resolvconf"
