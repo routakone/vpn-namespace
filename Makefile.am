@@ -43,10 +43,11 @@ bash_scripts += ${bins}
 inscripts = scripts/updown.sh.in \
 	    scripts/functions.sh.in \
 	    scripts/openvpn.in \
+	    scripts/tun-netns.in \
 	    scripts/filesystem-checks.sh.in
 scriptdir = $(pkglibdir)
 script_SCRIPTS = $(inscripts:.in=)
-dist_script_SCRIPTS = scripts/unpriv-ip scripts/dummy-ip scripts/move_to_default_ns.sh
+dist_script_SCRIPTS = scripts/dummy-ip
 EXTRA_DIST += $(inscripts)
 bash_scripts += ${script_SCRIPTS} ${dist_script_SCRIPTS}
 

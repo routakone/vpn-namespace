@@ -9,7 +9,7 @@ vpn_rundir=@openvpnrundir@
 
 . "$HOOKDIR"/functions.sh
 
-UNPRIV_IP="$HOOKDIR/unpriv-ip"
+TUN_NETNS="$HOOKDIR/tun-netns"
 
 exit_func() {
   local ret=$?
@@ -38,7 +38,8 @@ trap 'log_notice "control: sighup"' HUP
 log_notice "$0 $*"
 
 
-ns=@vpnnetns@
+# tun-netns works on this device only
+[ "$dev" = @openvpniface@ ] || fail "$dev is not @openvpniface@"
 
 up() {
   local "start=$6"
@@ -47,22 +48,15 @@ up() {
   #NOTE inits always when ip changes
     init)
       #kill on BUG, TODO del tuntap
-      addrs=$("$UNPRIV_IP" -4 address show dev "$dev" 2> /dev/null) || true
+      addrs=$(ip -4 address show dev "$dev" 2> /dev/null) || true
       if [ "$(printf %s\\n "$addrs" | grep -cE '^\s+inet\s')" -ne 0 ]; then
-        "$UNPRIV_IP" address flush dev "$dev" || true
-        "$UNPRIV_IP" link set dev "$dev" down || true
+        sudo "$TUN_NETNS" reset || true
         fail "Not uninit tap BUG"
         #Kill or Restart by init
       fi
 
-      "$UNPRIV_IP" link set dev "$dev" netns "$ns"
       # TODO check the namespace has corect sysctls
-      "$UNPRIV_IP" -netns "$ns" link set dev "$dev" up mtu "$tun_mtu"
-      if [ -n "${ifconfig_broadcast:-}" ]; then
-        "$UNPRIV_IP" -4 -netns "$ns" addr add "$ifconfig_local/${ifconfig_netmask:-30}" brd "$ifconfig_broadcast" dev "$dev"
-      else
-        "$UNPRIV_IP" -4 -netns "$ns" addr add "$ifconfig_local/${ifconfig_netmask:-30}" dev "$dev"
-      fi
+      sudo "$TUN_NETNS" attach "$tun_mtu" "$ifconfig_local" "${ifconfig_netmask:-30}" ${ifconfig_broadcast:+"$ifconfig_broadcast"}
 
       #Don't allow failure
       for f in "$HOOKDIR"/up_hooks/*; do
@@ -81,14 +75,7 @@ down() {
 
   case "$start" in
     init)
-      if [ -n "${ifconfig_local:-}" ]; then
-        # The device has to get back to the default namespace even if the
-        # address is already gone, or openvpn cannot be started again.
-        "$UNPRIV_IP" -4 -netns "$ns" addr del "$ifconfig_local/${ifconfig_netmask:-30}" dev "$dev" ||
-          log_warn "could not remove $ifconfig_local from $dev"
-      fi
-      "$UNPRIV_IP" -netns "$ns" link set dev "$dev" down
-      sudo "$HOOKDIR"/move_to_default_ns.sh "$ns" "$dev"
+      sudo "$TUN_NETNS" detach
       ;;
     *)
        #ENSURE no up-restart
@@ -102,7 +89,7 @@ route_up() {
   [ $# -eq 0 ] || fail "Args $# != 0"
 
   # NOTE default should be the last
-  "$UNPRIV_IP" -4 -netns "$ns" route add default via "$route_vpn_gateway" dev "$dev" proto static
+  sudo "$TUN_NETNS" route "$route_vpn_gateway"
 
   for f in "$HOOKDIR"/route_up_hooks/*; do
     [ -f "$f" ] || continue

@@ -1,8 +1,0 @@
-#!/bin/bash
-set -eu
-echo "iproute $*" >&2
-if [ "$EUID" = 0 ]; then
-  /usr/bin/ip "$@"
-else
-  sudo /usr/bin/ip "$@"
-fi

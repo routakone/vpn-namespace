@@ -14,8 +14,7 @@ mkfifo -m666 "$rundir"/notify_socket
 # Entering that namespace needs root.
 if ! ip link show dev @openvpniface@ > /dev/null 2>&1; then
   echo "<4>control: WARNING: @openvpniface@ is not in the default namespace, trying to bring it back from @vpnnetns@"
-  sudo @BINDIR@/ip -4 -netns @vpnnetns@ addr flush dev @openvpniface@ || true
-  sudo "$hookdir"/move_to_default_ns.sh @vpnnetns@ @openvpniface@ || true
+  sudo "$hookdir"/tun-netns detach || true
 fi
 
 if ! ip link show dev @openvpniface@; then
