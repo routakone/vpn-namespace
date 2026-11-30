@@ -60,7 +60,8 @@ up() {
 
       #Don't allow failure
       for f in "$HOOKDIR"/up_hooks/*; do
-        [ -f "$f" ] && "$f" "$ifconfig_local"
+        [ -f "$f" ] || continue
+        "$f" "$ifconfig_local"
       done
       ;;
     *)
@@ -100,7 +101,7 @@ route_up() {
 route_pre_down() {
   [ $# -eq 6 ] || fail "Args $# != 6"
   for f in "$HOOKDIR"/route_down_hooks/*; do
-    [ -f "$f" ] || break
+    [ -f "$f" ] || continue
     "$f" || log_error "$f: error"
   done
 }
