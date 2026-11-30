@@ -19,7 +19,7 @@ backup=(
 "etc/openvpn/vpnns.conf"
 "etc/nftables.defaultns.d/vpn-users.conf"
 )
-license=('Apache')
+license=('Apache-2.0')
 url="https://github.com/user827/vpn-namespace.git"
 source=("$pkgname::git+$url?signed")
 #source=("$pkgname::git+file://$PWD?signed")
