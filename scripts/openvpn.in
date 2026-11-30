@@ -2,6 +2,7 @@
 set -eu
 
 rundir=@openvpnrundir@
+hookdir=@hookdir@
 rm -f "$rundir"/notify_socket
 mkfifo -m666 "$rundir"/notify_socket
 # requires cap chown
@@ -9,10 +10,12 @@ mkfifo -m666 "$rundir"/notify_socket
 
 # The tunnel needs to be in the default ns first so openvpn can tap into it
 # Need to have created the tunnel because openvpn is run unprivileged
-if ip -4 -netns @vpnnetns@ addr flush dev @openvpniface@ 2>/dev/null; then
-  echo "<3>control: WARNING: @openvpniface@ was still in namespace @vpnnetns@"
-  ip -4 -netns @vpnnetns@ link set dev @openvpniface@ down
-  sudo "$HOOKDIR"/move_to_default_ns.sh @vpnnetns@ @openvpniface@
+# It is still in the vpn namespace if the down script did not get to finish.
+# Entering that namespace needs root.
+if ! ip link show dev @openvpniface@ > /dev/null 2>&1; then
+  echo "<4>control: WARNING: @openvpniface@ is not in the default namespace, trying to bring it back from @vpnnetns@"
+  sudo @BINDIR@/ip -4 -netns @vpnnetns@ addr flush dev @openvpniface@ || true
+  sudo "$hookdir"/move_to_default_ns.sh @vpnnetns@ @openvpniface@ || true
 fi
 
 if ! ip link show dev @openvpniface@; then
