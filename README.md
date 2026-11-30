@@ -9,9 +9,9 @@ namespace.
 # Configure
 - Copy aurtemplate/PKGBUILD to root and make sure ./configure has correct
   parameters in it.
-- `makepkg --install --syncdeps <thepackage>`
+- `makepkg --install --syncdeps`
 - Do the necessary configurations as written in the installation output.
-- Enable and start the openvpn service
+- Enable and start `openvpn-vpnns.service`
 - The vpn network is now accessible in its own namespace named `vpn`.
 
 # Usage
