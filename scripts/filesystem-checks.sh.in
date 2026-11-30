@@ -17,9 +17,10 @@ if [ "$ret" != 0 ]; then
 fi
 
 ret=0
-grep -q '^@includedir /etc/sudoers.d$' /etc/sudoers || ret=$?
+# sudo takes both @includedir and the older #includedir
+grep -Eq '^[@#]includedir /etc/sudoers\.d$' /etc/sudoers || ret=$?
 if [ "$ret" != 0 ]; then
-  log_error '/etc/sudoers: missing #includedir /etc/sudoers.d'
+  log_error '/etc/sudoers: missing @includedir /etc/sudoers.d'
   failures=$((failures+1))
 fi
 
