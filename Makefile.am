@@ -70,6 +70,8 @@ EXTRA_DIST += configs/sudoers.d/vpnns.in
 nftablesconfdir = $(sysconfdir)/nftables.defaultns.d
 dist_nftablesconf_DATA = configs/nftables/vpn-users.conf
 
+dist_doc_DATA = configs/nftables/nftables.vpnns.conf
+
 tmpfilesdir = $(libdir)/tmpfiles.d
 tmpfiles_DATA = configs/tmpfiles.d/vpnns.conf
 EXTRA_DIST += configs/tmpfiles.d/vpnns.conf.in
