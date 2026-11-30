@@ -28,7 +28,6 @@ verb 3
 mute 20
 
 ifconfig-noexec
-#iproute "@hookdir@/dummy-ip"
 route-noexec
 
 #pre route hooks

@@ -48,9 +48,8 @@ inscripts = scripts/updown.sh.in \
 	    scripts/filesystem-checks.sh.in
 scriptdir = $(pkglibdir)
 script_SCRIPTS = $(inscripts:.in=)
-dist_script_SCRIPTS = scripts/dummy-ip
 EXTRA_DIST += $(inscripts)
-bash_scripts += ${script_SCRIPTS} ${dist_script_SCRIPTS}
+bash_scripts += ${script_SCRIPTS}
 
 hooks = route_up_hooks/50ready.sh.in \
 	up_hooks/10dns.sh.in
