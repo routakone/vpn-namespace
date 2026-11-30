@@ -81,7 +81,7 @@ ipnetnsdir = $(sysconfdir)/netns/$(vpnnetns)
 ipnetns_DATA = configs/netns/nsswitch.conf
 
 insystemd = systemd/openvpn-vpnns.service.in \
-	    systemd/vpn-namespace.service \
+	    systemd/vpn-namespace.service.in \
 	    systemd/openvpn-tuntap.service.in
 systemddir = $(libdir)/systemd/system
 systemd_DATA = $(insystemd:.in=)
