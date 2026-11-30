@@ -8,6 +8,9 @@ arch=('any')
 depends=(
     openvpn nftables iproute2 network-hardening arch-setup
 )
+optdepends=(
+    'tcpdump: for vpnn-leaks'
+)
 makedepends=(
     git
 )
