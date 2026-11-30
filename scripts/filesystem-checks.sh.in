@@ -10,7 +10,7 @@ insertfu() {
   local line="$1" file="$2"
   grep -eq "^$line$" "$file" || ret=$?
   if [ "$ret" != 1 ]; then
-    log error "$file: missing $line"
+    log_error "$file: missing $line"
     failures=$((failures+1))
   fi
 }
@@ -23,14 +23,14 @@ insertfu() {
 ret=0
 grep -q '^hosts: files mymachines myhostname dns$' /etc/nsswitch.conf || ret=$?
 if [ "$ret" != 0 ]; then
-  log error "/etc/nsswitch.conf: hosts should be: files mymachines myhostname dns"
+  log_error "/etc/nsswitch.conf: hosts should be: files mymachines myhostname dns"
   failures=$((failures+1))
 fi
 
 ret=0
 grep -q '^@includedir /etc/sudoers.d$' /etc/sudoers || ret=$?
 if [ "$ret" != 0 ]; then
-  log error '/etc/sudoers: missing #includedir /etc/sudoers.d'
+  log_error '/etc/sudoers: missing #includedir /etc/sudoers.d'
   failures=$((failures+1))
 fi
 
