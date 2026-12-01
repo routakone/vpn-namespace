@@ -1,6 +1,7 @@
 /Makefile
 /Makefile.in
 /Makefile.inc
+/configs/NetworkManager/vpnns.conf
 /configs/openvpn/vpnns.conf
 /configs/sudoers.d/vpnns
 /configs/tmpfiles.d/vpnns.conf

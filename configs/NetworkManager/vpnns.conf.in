@@ -1,0 +1,6 @@
+# The tun device waits in the default namespace until openvpn moves it to the
+# vpn namespace, and comes back there when the connection goes down.
+# NetworkManager must leave it alone meanwhile.
+[device-vpnns]
+match-device=interface-name:@openvpniface@
+managed=0

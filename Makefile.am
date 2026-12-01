@@ -76,6 +76,10 @@ tmpfilesdir = $(libdir)/tmpfiles.d
 tmpfiles_DATA = configs/tmpfiles.d/vpnns.conf
 EXTRA_DIST += configs/tmpfiles.d/vpnns.conf.in
 
+nmconfdir = $(libdir)/NetworkManager/conf.d
+nmconf_DATA = configs/NetworkManager/vpnns.conf
+EXTRA_DIST += configs/NetworkManager/vpnns.conf.in
+
 ipnetnsdir = $(sysconfdir)/netns/$(vpnnetns)
 ipnetns_DATA = configs/netns/nsswitch.conf
 
