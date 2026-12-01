@@ -7,8 +7,7 @@ namespace.
 * [Network hardening sysctls](https://github.com/user827/network-hardening/blob/main/sysctls.conf)
 
 # Configure
-- Copy aurtemplate/PKGBUILD to root and make sure ./configure has correct
-  parameters in it.
+- Make sure ./configure has correct parameters in the PKGBUILD.
 - `makepkg --install --syncdeps`
 - Do the necessary configurations as written in the installation output.
 - Enable and start `openvpn-vpnns.service`

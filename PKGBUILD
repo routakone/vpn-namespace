@@ -1,7 +1,8 @@
 # Maintainer: me
 
 pkgname=vpn-namespace
-pkgver=1.0.0.r12.gb0df23c
+# Taken from the checkout. With no pkgver() makepkg leaves this file alone
+pkgver=$(git describe | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g')
 pkgrel=1
 pkgdesc='OpenVPN in a network namespace'
 arch=('any')
@@ -21,17 +22,11 @@ backup=(
 )
 license=('Apache-2.0')
 url="https://github.com/user827/vpn-namespace.git"
-source=("$pkgname::git+$url?signed")
-#source=("$pkgname::git+file://$PWD?signed")
+source=("$pkgname::git+file://$PWD#commit=$(git rev-parse HEAD)?signed")
 validpgpkeys=(D47AF080A89B17BA083053B68DFE60B7327D52D6) # user827
 sha256sums=(SKIP)
 
 install=$pkgname.install
-
-pkgver() {
-  cd "$pkgname"
-  git describe | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
-}
 
 prepare() {
   cd "$pkgname"
