@@ -3,8 +3,8 @@ namespace.
 
 # Dependencies
 
-* `setcuruser` script from [network-hardening](https://github.com/user827/network-hardening/blob/main/bin/setcuruser)
-* [Network hardening sysctls](https://github.com/user827/network-hardening/blob/main/sysctls.conf)
+* `setcuruser` script from [network-hardening](https://github.com/routakone/network-hardening/blob/main/bin/setcuruser)
+* [Network hardening sysctls](https://github.com/routakone/network-hardening/blob/main/sysctls.conf)
 
 # Configure
 - Make sure ./configure has correct parameters in the PKGBUILD.

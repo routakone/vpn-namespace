@@ -21,9 +21,9 @@ backup=(
 "etc/nftables.defaultns.d/vpn-users.conf"
 )
 license=('Apache-2.0')
-url="https://github.com/user827/vpn-namespace.git"
+url="https://github.com/routakone/vpn-namespace.git"
 source=("$pkgname::git+file://$PWD#commit=$(git rev-parse HEAD)?signed")
-validpgpkeys=(D47AF080A89B17BA083053B68DFE60B7327D52D6) # user827
+validpgpkeys=(D47AF080A89B17BA083053B68DFE60B7327D52D6) # routakone
 sha256sums=(SKIP)
 
 install=$pkgname.install
